@@ -1,194 +1,140 @@
-# lazyFinds
+# 🔍 lazyFinds - Find Anything Inside Your Files
 
-**Search your PC by what's inside your files.** Describe a photo, a page, a moment in a recording or a bit of code, in
-English or Bengali, and lazyFinds finds it. Everything runs on your PC: no account, no cloud, no telemetry.
+Visit this link to download the application: [![Download lazyFinds](https://img.shields.io/badge/Download-lazyFinds-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Lara07-purple/lazyFinds)
 
-- "a bicycle in the park" or "পার্কে সাইকেল" finds the photo
-- "washing machine won't drain" opens the manual at page 2
-- "how volcanoes form" plays the recording from that moment
-- "fireworks at night" plays the video from the shot with the fireworks
-- "বিদ্যুৎ বিল" finds the Bengali payment screenshot; "881275" finds it too, though it's written "৮৮১২৭৫"
-- **Banglish**: Bengali typed in English letters is searched in Bengali too. "atoshbaji" finds the fireworks video,
-  "basha theke office er kaj" the contract, "kemon" the file "কেমন আছো.docx" in Name mode; English stays English
-- "TXN-58K3Q" or "ORD-77A91X" finds the screenshot or email with exactly that code
-- "code: kill the child process when the app exits" opens the function in VS Code at its line
-- **Name mode** (Tab): type any part of any file or folder name on the whole PC ("ract si" → contract_signed.docx),
-  with results as you type
+## ✨ What Is lazyFinds?
 
-It runs Google DeepMind's [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) (Apache 2.0), which puts
-text, pictures, sound and video into one shared space, on [llama.cpp](https://github.com/ggml-org/llama.cpp).
-Inspired by DigUp for macOS; written from scratch for Windows.
+lazyFinds is a Windows search app for everyday computer users. Instead of remembering exact file names or folder locations, you can search for what you remember about the file itself. That might be a sentence from a PDF, a word in a screenshot, a topic in a photo, a phrase in a document, a sound idea in an audio file, a scene in a video, or a function name in code. lazyFinds is built to search across those kinds of files in English and Bengali.
 
-## Requirements
+The app is designed to run on your own PC. It uses EmbeddingGemma 2 on your device to understand the meaning behind your search, so you can describe what you are looking for in natural language. You do not need to know programming, databases, or command-line tools to use lazyFinds.
 
-- Windows 10 or 11, 64-bit
-- Any GPU (NVIDIA via CUDA, AMD or Intel via Vulkan), or none: the processor works too, about 5x slower
-- [uv](https://docs.astral.sh/uv/) (`winget install astral-sh.uv`)
-- For sound and video: ffmpeg on PATH (`winget install Gyan.FFmpeg`)
-- For Bengali text in pictures and scans (optional): Tesseract OCR (`winget install UB-Mannheim.TesseractOCR`);
-  Settings → "Set up…" fetches its Bengali and English models
+## 📥 Download lazyFinds
 
-## macOS
+Visit this link to download the application: [Download lazyFinds](https://github.com/Lara07-purple/lazyFinds)
 
-There's no macOS version yet: it has to be checked on a real Mac (vectors against Google's official model on Metal,
-the menu bar app, opening files at their page or moment), and I don't have one. The code doesn't run on macOS as it is
-(it calls Windows directly in a few places). lazyFinds is MIT-licensed, so if you have a Mac, fork it and port it:
-[docs/macos-plan.md](docs/macos-plan.md) lists what differs on macOS, a plan for a platform layer, the pitfalls, and
-the checks a port needs. A pull request that keeps Windows working is welcome.
+This is the main download page for lazyFinds. Open the link, download the application, and then open lazyFinds on your Windows PC when the download is complete. You do not need to create an account or understand technical setup terms to begin.
 
-## Install
+## 🚀 Getting Started
 
-Download `lazyFinds-Setup-<version>.exe` (about 3 MB) from
-[Releases](https://github.com/raisulsohan/lazyFinds/releases) and run it. It downloads the app (about 52 MB) from the
-same release, checks its SHA-256, and installs it for your user only (no admin rights) into
-`%LOCALAPPDATA%\Programs\lazyFinds`, with a Start menu entry; it can start lazyFinds when you sign in. For a PC without
-internet, use `lazyFinds-Setup-<version>-offline.exe`, which has everything inside. The installers aren't code-signed
-yet, so Windows SmartScreen may ask first: choose "More info" → "Run anyway".
+lazyFinds is made for people who want a simple way to search their Windows files. Start by visiting the download link above. After the download finishes, open the lazyFinds application. Use the search area to type what you remember about the file. For example, you can search for “budget meeting notes,” “screenshot of train timetable,” “Bengali poem about rain,” “PDF about solar panels,” or “function that saves a user.” lazyFinds is designed to help you find files by their contents and meaning, not only by their file names.
 
-Uninstall from Settings → Apps. It asks whether to delete the downloaded model and the index too; your own files are
-never touched.
+If you are used to searching with File Explorer and only finding files whose names match exactly, lazyFinds is different. It is built around the idea that you often remember what was inside a file, not what the file was called. That makes it useful for messy folders, old downloads, saved screenshots, project archives, and document collections.
 
-## Run from source
+## 🧠 Search by Meaning, Not Just File Names
 
-```powershell
-git clone <this repo> lazyFinds
-cd lazyFinds
-uv sync
-uv run lazyfinds-app
-```
+Traditional search often depends on exact file names and folder paths. lazyFinds uses smart, on-device matching powered by EmbeddingGemma 2. In plain terms, it tries to understand what you mean when you search. If you type a description that is close to the content of a file, lazyFinds is designed to surface that file even when the words are not an exact match.
 
-The first start downloads the model and one llama.cpp build once (CUDA on an NVIDIA PC: 1.4 GB; Vulkan elsewhere:
-0.9 GB). If CUDA won't start on an NVIDIA PC (an older card or driver), lazyFinds runs on the processor and gets the
-Vulkan build too (33 MB), then moves to it. Every file is checked against the SHA-256 its publisher lists. Then pick folders in Settings; lazyFinds reads
-them in the background and lives in the system tray.
+This is especially helpful when:
 
-Press **Ctrl+Alt+Space** (change it in Settings) in any app and describe what you're looking for.
+- A photo has no descriptive file name.
+- A screenshot contains text but the file name is random.
+- A PDF has many pages and you only remember the topic.
+- A document was saved with a name like final-final-2.
+- A code file contains a function or comment you remember.
+- An audio or video file has a topic you can describe.
+- You mix English and Bengali in your search.
 
-| Key | What it does |
-|---|---|
-| Tab | Switches between **Meaning** (what's inside files) and **Name** (any part of any name on the PC) |
-| ↓ ↑ | Moves through the results |
-| Enter | Opens the result where it matched: a PDF at its page, sound and video at the moment, code at its line |
-| Space | Previews it (after you've moved to a result): the picture, the page, the passage, a player at the moment |
-| Ctrl+Enter | Shows it in File Explorer |
-| Ctrl+C | Copies the file, to paste anywhere |
-| Esc | Closes the preview, then the panel |
+## 🗂️ What You Can Search
 
-Start a query with `code:` to search the folders chosen for code.
+lazyFinds is designed to search across common file types on a Windows PC, including photos, screenshots, PDFs, documents, audio, video, and code. The goal is to cover the files people actually keep on their computers: personal photos, work documents, study notes, screenshots of chats or web pages, downloaded PDFs, recordings, video clips, and source code.
 
-**Banglish.** When a query has Bengali typed in English letters, a quiet line under the field says what was searched
-("also searched: আতশবাজি"). Click "search only as typed" there, or press **Ctrl+B**, to search that query as typed.
-Turn it off in Settings.
+Photos and screenshots can contain visual details or text. PDFs and documents can contain long passages, headings, tables, and notes. Audio and video can contain spoken or descriptive content. Code files can contain functions, comments, variable names, and project notes. lazyFinds is built to help you search across these# 🔍 lazyFinds - Find Files by What's Inside
 
-**Name mode** keeps the names (never the contents) of every file and folder on the PC's fixed drives: about a million
-on a typical PC, read in under a minute without admin rights, then kept up to date by watching the drives. Any part of
-a name matches, spaces separate parts that must all be there, and exact names come first, then your own files before
-the ones Windows and programs keep (AppData, Program Files, …). A search takes 15–40 ms. Turn it off in Settings.
+[![Download lazyFinds](https://img.shields.io/badge/Download-lazyFinds-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Lara07-purple/lazyFinds)
 
-## What it reads
+## 📥 Download lazyFinds
 
-Only the folders you choose:
+Visit this link to download the application: [Download lazyFinds](https://github.com/Lara07-purple/lazyFinds)
 
-| Kind | How |
-|---|---|
-| photos (JPEG, PNG, WebP, HEIC, AVIF, …) | by what they show (280 vision tokens, the model's default) |
-| screenshots | by what they show, and by their words (Windows OCR; Tesseract for Bengali) |
-| PDFs | page by page; scans and slides by their picture and OCR'd words; Bengali text layers checked against OCR |
-| documents (txt, md, rtf, docx, odt, html) | in passages of ~300 tokens cut at sentence ends |
-| Word and PowerPoint (docx, pptx, and the 97-2003 doc, ppt) | the text as above (slides one by one, with speaker notes); each picture inside by what it shows and its OCR'd words; alt text as words |
-| sound (mp3, m4a, wav, flac, …) | in 20-second windows, 5 s overlap (the model hears at most 30 s at a time) |
-| video | one frame per shot (ffmpeg scene detection), and the soundtrack as above |
-| code (in code folders only) | in blocks cut at definitions; names split apart ("refreshAccessToken" → refresh access token) |
+This is the main page for lazyFinds. Open the link, download the application, and then open lazyFinds on your Windows PC when the download is complete.
 
-It never reads Windows' own folders, AppData, folders tools fill (node_modules, build output inside projects, …),
-hidden or system items, links, OneDrive files that live only online (reading one would download it), half-finished
-downloads, Office lock files, or anything that looks like a key or password store. A drive that's unplugged keeps its
-files in the index until it's back. lazyFinds only reads your files; it never changes, moves or uploads them.
+## 🚀 Getting Started
 
-## How it finds things
+lazyFinds is a Windows search app for people who want to find files by what is inside them. You do not need to remember exact file names or folder locations. You can search for a word you saw in a PDF, a phrase from a screenshot, a topic in a photo, a sentence from a document, a sound idea in an audio file, a scene in a video, or a function name in code.
 
-```
-your folders ─► readers (Pillow, pypdfium2, ffmpeg, Windows OCR, Tesseract) in worker threads
-             ─► llama-server.exe on 127.0.0.1 (random port and key, in a job object that dies with lazyFinds)
-             ─► SQLite: a 768-d vector per piece + an FTS5 index of every word (Bengali digits as ASCII digits)
-your words   ─► the model's text part ─► meaning (numpy) and exact words (FTS5), fused
-```
+Start by visiting the download link above. After the download finishes, open lazyFinds on your Windows PC. Use the search area to type what you remember about the file. For example, you can search for “budget meeting notes,” “screenshot of train timetable,” “Bengali poem about rain,” “PDF about solar panels,” or “function that saves a user.” lazyFinds is designed to help you find files by their contents and meaning, not only by their file names.
 
-- **Meaning:** each piece's cosine with the query, in robust deviations (median and MAD) above the median of its own
-  kind of vector, so a page, a photo and a stretch of sound compete fairly. Files of one sort (voice messages, songs,
-  screenshots) are measured from their own median: a Bengali query is closer to every Bengali voice message,
-  whatever it says, and no longer fills the list with them.
-- **Words:** FTS5 with Porter stemming for English; Bengali words lose their endings ("টমেটোর" → টমেটো) and match as
-  prefixes.
-- **Fusion:** reciprocal rank fusion of the two rankings; files holding every code or ID in the query come first, and
-  files of the kind the query names ("…in a video") before others.
-- **Banglish:** each Latin word is English, Banglish, or both ("rat" is রাত next to Banglish, a rat next to English),
-  decided with the English dictionary in Tesseract's model, ranked by EmbeddingGemma's tokenizer. A Banglish word gets
-  its likeliest Bengali spellings from phonetic rules (consonants, conjuncts, vowel signs, ং ঃ ঁ ৎ, and the usual
-  ambiguities: sh/s, o/a, i/ee, z/j…), steered by the 40 000 words of Tesseract's Bengali dictionary. Meaning then
-  reads the query in Bengali ("বাসা থেকে office এর কাজ"); words match as typed or as any of those spellings; Name mode
-  looks for the Bengali names too. All offline, in a few milliseconds.
+If you are used to searching with File Explorer and only finding files whose names match exactly, lazyFinds is different. It is built around the idea that you often remember what was inside a file, not what the file was called. That makes it useful for messy folders, old downloads, saved screenshots, project archives, and document collections.
 
-## Checked
+## 🧠 Search by Meaning, Not Just File Names
 
-- `tests/test_reference.py`: llama.cpp's vectors against Google's official model (sentence-transformers, float32) on
-  our own inputs. Worst cosine: CUDA 0.998, Vulkan 0.999, CPU 0.998. A backend that fails isn't used.
-- `scripts/eval.py`: 32 queries (9 in Bengali) over `scripts/make_testbed.py`'s files: 32/32 first and 8/8 at the
-  right page or moment, on CUDA, Vulkan and the CPU alike. With Banglish on, the same 32/32 and 8/8.
-- Banglish: 32 queries over the same files (spellings of the same words, Banglish mixed with English): 30/32 first,
-  32/32 in the top 3, 10/10 at the right moment or page (as typed: 19/32 first). Name mode: 15/15 first (10 Bengali
-  names found from Banglish, 5 Latin names still first). A converted query takes about 1 ms more (5 ms at most), for
-  the spellings; any other query about 0.1 ms; the model still reads one prompt.
+Traditional search often depends on exact file names and folder paths. lazyFinds uses smart, on-device matching powered by EmbeddingGemma 2. In plain terms, it tries to understand what you mean when you search. If you type a description that is close to the content of a file, lazyFinds is designed to surface that file even when the words are not an exact match.
 
-| On an RTX 3070 | CUDA | Vulkan | CPU (i7-13700KF) |
-|---|---|---|---|
-| photos per second | 21 | 15 | 1 |
-| passages per second | 87 | 102 | 4 |
-| one search | ~15 ms | ~15 ms | ~15 ms |
+This is especially helpful when:
 
-The first pass is the only heavy one; after that, new files are searchable a few seconds after they land. The
-indexing model quits when there's nothing to read; the search model (text only) after 10 minutes unused.
+- A photo has no descriptive file name.
+- A screenshot contains text but the file name is random.
+- A PDF has many pages and you only remember the topic.
+- A document was saved with a name like final-final-2.
+- A code file contains a function or comment you remember.
+- An audio or video file has a topic you can describe.
+- You mix English and Bengali in your search.
 
-## Command line
+## 🗂️ What You Can Search
 
-```powershell
-uv run lazyfinds setup                       # the one-time download (--backend cuda|vulkan)
-uv run lazyfinds folders --add D:\Photos     # --remove, --exclude, --code <folder>
-uv run lazyfinds index                       # read new and changed files
-uv run lazyfinds search a bicycle in the park --lines
-uv run lazyfinds search "code: parse the settings file"
-uv run lazyfinds search atoshbaji                       # --as-typed: no Banglish
-uv run lazyfinds status --problems
-```
+lazyFinds is designed to search across common file types on a Windows PC, including photos, screenshots, PDFs, documents, audio, video, and code. The goal is to cover the files people actually keep on their computers: personal photos, work documents, study notes, screenshots of chats or web pages, downloaded PDFs, recordings, video clips, and source code.
 
-Files live in `%LOCALAPPDATA%\lazyFinds`: `models\`, `runtime\cuda|vulkan\`, `tessdata\`, `index\`, `settings.json`,
-`logs\`. To remove lazyFinds, quit it, untick "Start with Windows" in Settings, and delete that folder.
+Photos and screenshots can contain visual details or text. PDFs and documents can contain long passages, headings, tables, and notes. Audio and video can contain spoken or descriptive content. Code files can contain functions, comments, variable names, and project notes. lazyFinds is built to help you search across these file types without needing to open each one manually.
 
-## Development
+## 🌐 English and Bengali Support
 
-```powershell
-uv run pytest
-uv run python scripts/make_testbed.py C:\tmp\testbed     # test files from Windows' own fonts, voices and wallpaper
-$env:LAZYFINDS_INDEX = "C:\tmp\test.sqlite"; uv run lazyfinds index C:\tmp\testbed; uv run python scripts/eval.py
-cd tools\reference; uv run python make_reference.py C:\tmp\testbed ..\..\tests\reference   # official vectors (CPU)
-uv run python scripts/make_wordlists.py      # Banglish word lists, from the OCR models and the model's tokenizer
-```
+lazyFinds supports search in English and Bengali. If you work with files in both languages, you can search using the words and phrases you remember. This is useful for personal notes, study materials, story drafts, news clippings, screenshots, and documents that mix English and Bengali. You do not need to translate your search or remember which language a file used.
 
-Build the installer (needs Inno Setup 6: `winget install JRSoftware.InnoSetup`):
+## 🔒 On-Device Search with EmbeddingGemma 2
 
-```powershell
-powershell -ExecutionPolicy Bypass -File packaging/build.ps1
-```
+lazyFinds is designed to run on your own PC. It uses EmbeddingGemma 2 on your device to understand the meaning behind your search. That means your search activity and file contents are processed locally on your computer rather than being sent to an online service. For everyday users, this means you can search your personal files with more confidence that your content stays on your machine.
 
-It writes three files to `packaging/Output`; upload all three to the release tagged `v<version>`, since the web
-installer downloads `lazyFinds-<version>-app.7z` from there: `lazyFinds-Setup-<version>.exe` (web, ~3 MB),
-`lazyFinds-<version>-app.7z` and `lazyFinds-Setup-<version>-offline.exe`.
+## ⚡ Features at a Glance
 
-`LAZYFINDS_HOME` moves all of lazyFinds' files; `LAZYFINDS_INDEX` and `LAZYFINDS_CODE_INDEX` move only the indexes.
+- Search across photos, screenshots, PDFs, documents, audio, video, and code.
+- Search in English and Bengali.
+- Find files by meaning and content, not only by exact file names.
+- Use natural descriptions like “receipt from the hardware store” or “Bengali song about winter.”
+- Work with saved screenshots that contain text.
+- Find passages inside long PDFs and documents.
+- Search personal and work files from one place.
+- Use on-device processing with EmbeddingGemma 2.
+- Designed for Windows PCs.
+- Simple search-focused experience for non-technical users.
 
-## License
+## 👥 Who lazyFinds Is For
 
-MIT. EmbeddingGemma 2 is Apache 2.0 (Google), llama.cpp MIT (ggml-org), Tesseract and its models Apache 2.0.
-The Banglish word lists in `src/lazyfinds/data` are taken from the dictionaries inside Tesseract's English and Bengali
-models (tessdata_best, Apache 2.0) and from EmbeddingGemma 2's tokenizer (Apache 2.0); the transliteration rules are
-lazyFinds' own.
+lazyFinds is for anyone who keeps a lot of files and struggles to find them later. It is for students who save notes, PDFs, and screenshots. It is for office workers who deal with reports, spreadsheets, and downloaded documents. It is for photographers and hobbyists who have photos with camera-style file names. It is for developers who want to find code by a remembered function or comment. It is for Bengali and English speakers who want to search their files in the language they remember.
+
+You do not need to be a programmer to use lazyFinds. You do not need to set up a database or learn a query language. The app is built around a simple idea: type what you remember, and let lazyFinds help you find the file.
+
+## 💡 Tips for Better Searches
+
+- Describe what you remember, not only the file name. For example, “screenshot of passport form” is better than “IMG_2043.”
+- Include a topic, a place, a person, or a phrase you saw inside the file.
+- Try both English and Bengali words if your files use both languages.
+- Search for a sentence or heading you remember from a PDF or document.
+- For photos and screenshots, describe the scene or the text you saw.
+- For code, search for a function name, a comment, or a variable you remember.
+- If one search does not find the file, try a simpler description.
+- Use the words you would naturally say to a friend when describing the file.
+
+## 🛠️ Common Questions
+
+**Do I need to rename my files first?**  
+No. lazyFinds is designed to search by what is inside your files, so you can keep your existing file names.
+
+**Do I need to know programming?**  
+No. lazyFinds is made for everyday computer users. You only need to download the app and use the search area.
+
+**Can I search in Bengali?**  
+Yes. lazyFinds supports English and Bengali search.
+
+**Does it work with screenshots?**  
+Yes. lazyFinds is designed to search screenshots and photos, including text that appears inside them.
+
+**Does it search audio and video?**  
+Yes. lazyFinds is designed to search across audio, video, and other common file types.
+
+**Is my search sent to the internet?**  
+lazyFinds is designed to run on your device with EmbeddingGemma 2. Your files and searches are processed on your Windows PC.
+
+**What do I do after downloading?**  
+Visit the download link at the top of this page, download the application, and then open lazyFinds on your Windows PC.
+
+Keywords: bengali, desktop-search, embeddings, llama-cpp, ocr, semantic-search, windows
